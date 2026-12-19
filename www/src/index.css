@@ -1,0 +1,538 @@
+@import "@fontsource/fredoka/latin-700.css";
+@import "@fontsource/nunito/latin-900.css";
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+body,
+main,
+#root {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+body {
+  font:
+    900 16px Nunito,
+    sans-serif;
+  color: #693820;
+  background: #9cd6ee;
+}
+main {
+  position: relative;
+  isolation: isolate;
+  background: url(/town.webp) center/100% 100%;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: saturate(1.11);
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  transition:
+    transform 0.16s,
+    filter 0.16s,
+    background 0.2s;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #136496;
+  outline-offset: 4px;
+}
+button:disabled {
+  filter: grayscale(0.85);
+  opacity: 0.6;
+  cursor: default;
+}
+button:active:not(:disabled) {
+  transform: translateY(5%) scale(0.955);
+  filter: brightness(0.95);
+}
+svg,
+img {
+  display: block;
+}
+svg {
+  width: 100%;
+  height: 100%;
+}
+.menu {
+  position: absolute;
+  container-type: inline-size;
+  left: max(2.45vw, env(safe-area-inset-left));
+  width: min(33.6vw, 60vh);
+  top: 49%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.logo {
+  width: 100%;
+  filter: drop-shadow(0 0.85cqw 0.1cqw #74361578)
+    drop-shadow(0 1.3cqw 1.3cqw #67270a38);
+}
+.ribbon {
+  position: relative;
+  width: 92%;
+  aspect-ratio: 400/65;
+  margin: 0 auto 5.3cqw;
+  filter: drop-shadow(0 0.8cqw 0.45cqw #74361560);
+}
+.ribbon span {
+  position: absolute;
+  top: 0;
+  height: 75%;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  font: 900 4.82cqw Nunito;
+  letter-spacing: -0.1cqw;
+  text-shadow: 0 0.35cqw white;
+  white-space: nowrap;
+}
+nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4.3cqw;
+}
+button.choice,
+.round,
+.done {
+  background: linear-gradient(#fffef2, #fff4d6 75%, #ffe3ad);
+  border: 0.68cqw solid #834222;
+  box-shadow:
+    inset 0 -1.05cqw #efbd79,
+    inset 0 0.65cqw white,
+    0 0.86cqw 0 -0.12cqw #b96634,
+    0 1.15cqw 0 -0.08cqw #803e20,
+    0 2.1cqw 1.1cqw #5e2d2460;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 100px;
+  pointer-events: auto;
+}
+button.choice {
+  width: 67%;
+  height: 14.9cqw;
+  padding: 0 0 0.7cqw 10cqw;
+  font:
+    700 7.1cqw Fredoka,
+    sans-serif;
+  letter-spacing: 0.14cqw;
+  color: #713a27;
+  text-transform: uppercase;
+  text-shadow: 0 0.45cqw white;
+}
+b {
+  font-weight: 700;
+}
+.choice svg,
+.portrait {
+  position: absolute;
+  left: 5.3cqw;
+  width: 9.2cqw;
+  height: 9.2cqw;
+  filter: drop-shadow(0 0.45cqw 0.12cqw #68250c55);
+}
+.portrait {
+  background: url(/girl.webp) center 1%/100% auto no-repeat;
+  width: 11cqw;
+  height: 11.7cqw;
+  left: 4.5cqw;
+  border-radius: 50% 50% 43% 43%;
+  transform: rotate(-7deg);
+}
+.Settings svg {
+  transition: rotate 0.45s;
+}
+button.Play,
+.done {
+  color: white;
+  background: linear-gradient(#ff9c72 0, #ff7253 32%, #ff5846 78%, #fa4337);
+  border-color: #983b24;
+  box-shadow:
+    inset 0 -1.2cqw #e6422c,
+    inset 0 0.92cqw #ffcc9f,
+    inset 0 0 0 0.48cqw #ff9e67,
+    0 0.98cqw #c13e25,
+    0 1.52cqw #863923,
+    0 2.6cqw 1.2cqw #5e2d246b;
+  text-shadow: 0 0.74cqw #c43b29;
+  -webkit-text-stroke: 0.23cqw #cb4329;
+  paint-order: stroke fill;
+}
+button.Play {
+  width: 72%;
+  height: 18.6cqw;
+  font-size: 10.8cqw;
+  letter-spacing: 0.36cqw;
+  margin-bottom: 0.7cqw;
+  padding-left: 11cqw;
+}
+.Play svg {
+  animation: breathe 4s ease-in-out infinite;
+  width: 10.9cqw;
+  height: 11cqw;
+  left: 8cqw;
+}
+.Play:before,
+.Play:after {
+  content: "";
+  position: absolute;
+  background: #fff9e4b8;
+  width: 4.4cqw;
+  height: 1.3cqw;
+  border-radius: 80%;
+  top: 1.65cqw;
+  left: 4.2cqw;
+  transform: rotate(-24deg);
+}
+.Play:after {
+  width: 1.4cqw;
+  top: 3.6cqw;
+  left: 2.75cqw;
+}
+.Play i,
+.Play i:after {
+  position: absolute;
+  width: 4cqw;
+  height: 5cqw;
+  background: #fff4ae;
+  right: 4.6cqw;
+  top: 3cqw;
+  clip-path: polygon(
+    50% 0,
+    64% 36%,
+    100% 50%,
+    64% 64%,
+    50% 100%,
+    36% 64%,
+    0 50%,
+    36% 36%
+  );
+}
+aside {
+  position: absolute;
+  top: max(4vh, env(safe-area-inset-top));
+  right: max(2.6vw, env(safe-area-inset-right));
+  display: flex;
+  gap: max(10px, 1.15vw);
+}
+.round {
+  width: clamp(42px, 7.25vh, 80px);
+  aspect-ratio: 1;
+  padding: 1.54vh;
+  border: max(2px, 0.32vh) solid #84462c;
+  box-shadow:
+    inset 0 -0.48vh #edbc79,
+    inset 0 0.4vh white,
+    0 0.38vh #84462c,
+    0 0.65vh 0.65vh #58382060;
+}
+.round svg {
+  stroke-width: 6;
+}
+.round[data-tip]:after {
+  content: attr(data-tip);
+  position: absolute;
+  top: 120%;
+  font: 900 max(12px, 1.6vh) Nunito;
+  white-space: nowrap;
+  padding: 0.45em 0.85em;
+  border-radius: 1em;
+  background: #673a27;
+  color: white;
+  opacity: 0;
+  transition: 0.2s;
+  pointer-events: none;
+  translate: 0 -5px;
+}
+@media (hover: hover) {
+  button:not(:disabled):hover {
+    transform: translateY(-3%) scale(1.045);
+    filter: brightness(1.07);
+  }
+  .round[data-tip]:hover:after {
+    opacity: 1;
+    translate: 0;
+    transition-delay: 0.45s;
+  }
+  .Settings:hover svg {
+    rotate: 65deg;
+  }
+  .Avatar:hover .portrait {
+    rotate: 13deg;
+  }
+  .choice:active:not(:disabled),
+  button:active:not(:disabled) {
+    transform: scale(0.95) translateY(5%);
+  }
+}
+@keyframes breathe {
+  50% {
+    scale: 1.075;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(7%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}
+dialog {
+  background: none;
+  border: none;
+  color: inherit;
+  overflow: visible;
+  padding: 0;
+  width: min(61vw, 85vh, 580px);
+  max-height: 98dvh;
+  container-type: inline-size;
+}
+dialog[open] {
+  animation: enter 0.32s cubic-bezier(0.18, 0.82, 0.31, 1.32);
+}
+dialog::backdrop {
+  background: #47241864;
+  animation: dim 0.25s;
+}
+section {
+  padding: 4cqw 6cqw 6cqw;
+  background: linear-gradient(#fff5d9, #fffbef);
+  border-radius: 8cqw;
+  border: 0.8cqw solid #87482d;
+  box-shadow:
+    inset 0 0 0 0.8cqw white,
+    0 1cqw #d7a263,
+    0 1.6cqw #81412c,
+    0 4cqw 8cqw #42221255;
+  font-size: 4cqw;
+  text-align: center;
+}
+h1 {
+  font: 700 8cqw Fredoka;
+  margin: 0 auto 3cqw;
+  text-shadow: 0 0.48cqw #efc892;
+}
+.close {
+  position: absolute;
+  top: -1cqw;
+  right: -1cqw;
+  width: max(38px, 10cqw);
+  padding: 1.8cqw;
+}
+.controls > div,
+.controls label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 13.7cqw;
+  border-top: 0.32cqw dashed #e6cfa5;
+}
+.controls label {
+  display: grid;
+  grid-template-columns: 38% 50% 12%;
+  text-align: left;
+}
+.controls small {
+  text-align: right;
+}
+input {
+  accent-color: #159f90;
+  width: 95%;
+  cursor: pointer;
+  height: 8cqw;
+}
+input::-webkit-slider-runnable-track {
+  height: 2.6cqw;
+  background: #efdbb9;
+  border-radius: 2em;
+  box-shadow: inset 0 0.35cqw #d2ae81;
+}
+input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  transform: scale(1.3);
+  margin-top: calc(1.3cqw - 8px);
+}
+.group,
+.switch {
+  display: flex;
+  background: #efdcbc;
+  border-radius: 4cqw;
+  padding: 0.7cqw;
+  box-shadow: inset 0 0.35cqw 0.2cqw #bb8c5b70;
+}
+.group button {
+  border-radius: 4cqw;
+  background: transparent;
+  padding: 1.25cqw 2.4cqw;
+  font-size: 3.55cqw;
+}
+.group [aria-pressed="true"],
+.switch[aria-checked="true"] {
+  background: #22ab99;
+  color: white;
+}
+.switch {
+  width: 16cqw;
+}
+.switch span {
+  display: block;
+  background: white;
+  width: 6.7cqw;
+  height: 6.7cqw;
+  border-radius: 100%;
+  box-shadow: 0 0.5cqw 0.5cqw #713a2750;
+  transition: 0.2s;
+}
+.switch[aria-checked="true"] span {
+  transform: translateX(7.8cqw);
+}
+.done {
+  font: 700 5.2cqw Fredoka;
+  margin: 4cqw auto 0;
+  padding: 1.65cqw 8cqw 2.35cqw;
+  border-width: 0.55cqw;
+}
+.preview {
+  height: 40cqw;
+  border-radius: 4cqw;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 0 0.55cqw #a26439;
+  display: flex;
+  justify-content: center;
+  gap: 4cqw;
+  padding: 2cqw;
+}
+.play {
+  background: url(/town.webp) 81% 58%/135% auto;
+}
+.avatar {
+  background: radial-gradient(#fffde4, #aae5d5);
+}
+.preview strong {
+  position: absolute;
+  bottom: 1.6cqw;
+  left: 1.6cqw;
+  font-size: 3.35cqw;
+  padding: 0.6cqw 2.6cqw;
+  background: #fff6da;
+  border-radius: 2em;
+}
+p {
+  line-height: 1.3;
+  margin: 4cqw auto 0;
+  max-width: 80cqw;
+}
+output,
+.retry {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  background: #fff2ce;
+  transform: translateX(-50%);
+  padding: 1em;
+  border-radius: 2em;
+}
+.rotate {
+  display: none;
+}
+.still *,
+.still *::after,
+.still dialog::backdrop {
+  animation: none !important;
+  transition: none !important;
+}
+@media (min-aspect-ratio: 19/10) {
+  canvas {
+    height: min(107%, 52vw);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  main {
+    background-size: 100% 107%;
+  }
+  .menu {
+    left: max(calc(19vw - 29vh), env(safe-area-inset-left));
+    width: 59vh;
+  }
+  .choice {
+    min-height: 40px;
+  }
+  button.Play {
+    min-height: 46px;
+  }
+  .round {
+    padding: 8px;
+  }
+}
+@media (max-aspect-ratio: 3/2) {
+  .menu {
+    width: 35vw;
+    left: 1.6vw;
+  }
+  canvas,
+  main {
+    background-size: 100% 100%;
+  }
+}
+@media (orientation: portrait) {
+  .menu,
+  aside,
+  canvas {
+    display: none;
+  }
+  .rotate {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6vw;
+    background:
+      linear-gradient(#fff3, #fff3d8d9),
+      url(/town.webp) 52% center/cover;
+    font-size: 5.4vw;
+    text-shadow: 0 2px white;
+  }
+  .rotate img {
+    width: 80vw;
+  }
+  .rotate svg {
+    width: 22vw;
+    height: auto;
+    animation: breathe 2s infinite;
+  }
+  main:has(dialog[open]) .rotate {
+    z-index: 1;
+  }
+  dialog[open] {
+    display: none;
+  }
+  dialog::backdrop {
+    display: none;
+  }
+}

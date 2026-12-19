@@ -1,0 +1,7 @@
+{
+  "appId": "com.zuzu.world",
+  "appName": "ZUZU WORLD",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false },
+  "backgroundColor": "#95d4ed"
+}
